@@ -12,20 +12,20 @@ final class BackstagePassesUpdater extends AbstractItemUpdater
     {
         if ($item->sellIn <= 0) {
             $item->quality = 0;
-            $item->sellIn -= 1;
+            --$item->sellIn;
 
             return;
         }
 
         $increase = 1;
         if ($item->sellIn < 11) {
-            $increase += 1;
+            ++$increase;
         }
         if ($item->sellIn < 6) {
-            $increase += 1;
+            ++$increase;
         }
 
         $this->increaseQuality($item, $increase);
-        $item->sellIn -= 1;
+        --$item->sellIn;
     }
 }

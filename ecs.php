@@ -18,7 +18,7 @@ return static function (ECSConfig $ecsConfig): void {
     ]);
 
     $ecsConfig->skip([
-        // rules to skip
+        __DIR__ . '/src/Item.php',
     ]);
 
     // run and fix, one by one
