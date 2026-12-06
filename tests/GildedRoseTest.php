@@ -71,5 +71,14 @@ class GildedRoseTest extends TestCase
         yield 'sulfuras never changes even with negative sell in' => [
             'Sulfuras, Hand of Ragnaros', -1, 80, -1, 80,
         ];
+
+        yield 'conjured item degrades twice as fast' => ['Conjured Mana Cake', 3, 6, 2, 4];
+        yield 'conjured item degrades four times as fast at sell date' => [
+            'Conjured Mana Cake', 0, 6, -1, 2,
+        ];
+        yield 'conjured item degrades four times as fast after sell date' => [
+            'Conjured Mana Cake', -1, 10, -2, 6,
+        ];
+        yield 'conjured item quality never becomes negative' => ['Conjured Mana Cake', 3, 1, 2, 0];
     }
 }
